@@ -1,46 +1,50 @@
-﻿using System;
-using System.IO;
-
-namespace ConsoleApp32_Algorytmy_Zadania
+﻿namespace ConsoleApp36
 {
     internal class Program
     {
-        static unsafe void Main(string[] args)
+        static void Main(string[] args)
         {
-            string tekst = "Zorro lubi C#";
-            int klucz = 3;
+            int szukanaLiczba = 2;
+            int licznik = zliczWystapienia(szukanaLiczba);
+            string forma = licznik == 1 ? "raz" : "razy";
 
-            Console.WriteLine("--- KROKI 1-4: Szyfrowanie ---");
+            Console.WriteLine($"Liczba {szukanaLiczba} występuje {licznik} {forma}.");
+        }
 
-            foreach (char znak in tekst)
+        private static readonly int[] tab = { 1, 2, 2, 3, 2 };
+
+        private static int zliczWystapienia(int szukanaLiczba)
+        {
+            int licznik = 0;
+
+            for (int i = 0; i < tab.Length; i++)
             {
-                if (char.IsLetter(znak))
+                if (tab[i] == szukanaLiczba)
                 {
-                    int baza = char.IsUpper(znak) ? 65 : 97;
-                    int pozycja = znak - baza;
-                    int nowaPozycja = (pozycja + klucz) % 26;
-                    char nowyZnak = (char)(baza + nowaPozycja);
-
-                    Console.WriteLine($"{znak} -> {nowyZnak}");
+                    licznik++;
                 }
             }
 
-            Console.WriteLine("--- KROK 5: Adresowanie wskaźnikowe ---");
-            char[] tablicaBazowa = "ABCDEFGHIJKLMNOPQRSTU".ToCharArray();
-            int przesuniecie = 5;
-            string nazwaPliku = "wynik.txt";
-
-            fixed (char* wskaznikNaBaze = tablicaBazowa)
-            {
-                void* baza = wskaznikNaBaze;
-                char* wynikWskaznik = (char*)baza + przesuniecie;
-                char zapisanyZnak = *wynikWskaznik;
-
-                File.WriteAllText(nazwaPliku, zapisanyZnak.ToString());
-
-                Console.WriteLine($"[Krok 5] Znak pod nowym adresem: {*wynikWskaznik}");
-                Console.WriteLine($"[Krok 6] Znak '{zapisanyZnak}' został zapisany do pliku: {Path.GetFullPath(nazwaPliku)}");
-            }
+            return licznik;
         }
-    }
+    }         // public void ZnadzIWypiszNajwieksza()
+
+           // Sprawdzenie, czy tablica  (np . pole o nazwie 'dane')  nie jest pusta lub nullem 
+        // if (dane == nul || dane.Length == 0)
+
+               // Console.WriteLine("Tablica jest pusta.");
+               // return;
+
+
+          // Przechodzimy przez  pozostałe elementy tablicy
+       // for (int i = 1; i < dane.Length; i++)
+
+            // if (dane[i] > najwieksza)
+
+           
+           //     najwieksza = dane[i];
+
+
+          // Wypisanie wyniku na ekranie
+       // Console.WriteLine($"Największa liczba w tablicy to: {najwieksza}");
 }
